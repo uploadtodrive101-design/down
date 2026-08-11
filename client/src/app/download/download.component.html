@@ -1,0 +1,13 @@
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="item" class="card" style="max-width:900px;margin:auto">
+  <img [src]="item.thumbnail" alt="thumb" />
+  <h2 style="margin-top:0.75rem">{{item.title}}</h2>
+  <p style="margin:0.25rem 0;color:var(--muted)">{{item.platform}} · {{item.type}} · {{item.size}}</p>
+
+  <div style="display:flex;gap:0.75rem;margin-top:1rem">
+    <button (click)="start()" style="padding:0.6rem 0.9rem;border-radius:10px;background:var(--accent);color:white;border:none">Download</button>
+    <a [href]="item.url" target="_blank" rel="noopener" style="padding:0.6rem 0.9rem;border-radius:10px;border:1px solid rgba(0,0,0,0.06);text-decoration:none">Open original</a>
+  </div>
+
+  <div *ngIf="message" style="margin-top:1rem;color:var(--muted)">{{message}}</div>
+</div>

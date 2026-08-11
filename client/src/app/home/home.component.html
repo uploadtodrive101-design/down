@@ -1,0 +1,18 @@
+<div class="toolbar">
+  <h2>Explore</h2>
+  <div style="flex:1"></div>
+  <input placeholder="Search (ui only)" style="padding:0.4rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);min-width:180px" />
+</div>
+
+<div *ngIf="loading">Loading...</div>
+<div class="grid">
+  <div *ngFor="let it of items" class="card">
+    <img [src]="it.thumbnail" alt="thumb" />
+    <h4>{{it.title}}</h4>
+    <p>{{it.platform}} · {{it.type}} · {{it.size}}</p>
+    <div style="display:flex;gap:0.5rem;margin-top:0.6rem">
+      <a [routerLink]="['/download', it.id]" style="text-decoration:none;padding:0.5rem 0.75rem;background:var(--accent);color:white;border-radius:8px">Open</a>
+      <button style="padding:0.5rem 0.75rem;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent">Save</button>
+    </div>
+  </div>
+</div>

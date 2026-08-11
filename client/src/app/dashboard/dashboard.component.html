@@ -1,0 +1,28 @@
+<h2>Dashboard</h2>
+<div *ngIf="loading">Loading...</div>
+<div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem">
+  <div class="card" style="flex:1;min-width:180px">
+    <h4>Total downloads</h4>
+    <div style="font-size:1.6rem;font-weight:600">{{stats.totalDownloads}}</div>
+  </div>
+  <div class="card" style="flex:1;min-width:180px">
+    <h4>Active tasks</h4>
+    <div style="font-size:1.6rem;font-weight:600">{{stats.activeTasks}}</div>
+  </div>
+  <div class="card" style="flex:1;min-width:180px">
+    <h4>Saved</h4>
+    <div style="font-size:1.6rem;font-weight:600">{{stats.savedBandwidth}}</div>
+  </div>
+</div>
+
+<div style="margin-top:1rem">
+  <h3>Recent</h3>
+  <div class="card" style="margin-top:0.5rem">
+    <ul>
+      <li *ngFor="let r of recent" style="padding:0.5rem 0;border-bottom:1px solid rgba(0,0,0,0.04)">
+        <strong>{{r.title}}</strong>
+        <div style="color:var(--muted);font-size:0.9rem">{{r.when | date:'medium'}} — {{r.status}}</div>
+      </li>
+    </ul>
+  </div>
+</div>
